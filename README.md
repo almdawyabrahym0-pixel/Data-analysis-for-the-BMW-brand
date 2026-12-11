@@ -17,7 +17,7 @@ This project was executed as a comprehensive, end-to-end data analysis workflow 
 - **Result:** Exported a fully structured and cleaned dataset saved as `clean_Data.csv`.
 
 ### 2. Data Exploration & KPIs (SQL)
-- **File Used:** `Query BMW.sql`
+- **File Used:** `Query_BMW.sql`
 - **Steps:** The cleaned data was imported into an SQL database. Advanced SQL queries were written to extract Key Performance Indicators (KPIs), including total revenue, average annual sales, and performance comparisons across different vehicle segments.
 
 ### 3. Data Visualization & Dashboarding (Microsoft Excel)
@@ -27,16 +27,17 @@ This project was executed as a comprehensive, end-to-end data analysis workflow 
 ---
 
 ## Key Insights
-Based on the data analysis, the following conclusions were derived:
-1. **Top Selling Models:** The `[Insert model name here]` model achieved the highest sales volume during the specified period, totaling `[Insert number]`.
-2. **Annual Sales Trends:** A significant `[increase/decrease]` in sales was observed in the year `[Insert year]` by `[Insert percentage]%`, which may be attributed to `[Insert potential business reason]`.
-3. **Growth Categories:** The `[Insert segment, e.g., SUV or Electric Vehicles]` segment demonstrated continuous growth in recent years, reflecting a clear shift in consumer market preferences.
+Figures below are calculated from the cleaned dataset (`clean_Data.csv`, 3,072 records covering 2018 to 2025):
+
+1. **Top Selling Models:** the **iX** leads on volume with 3,136,912 units across the period, followed by the **i4** (3,125,687) and the **X7** (3,112,074). The **X7** generates the most revenue of any model, at 286.4 billion EUR.
+2. **Annual Sales Trends:** revenue grew from 176.8 billion EUR in 2018 to 215.6 billion EUR in 2025. The only year-on-year dip is 2019 (176.6 billion EUR); every year after it is higher than the last.
+3. **Growth Categories:** the **SUV** segment is the largest and still growing, from 102.8 billion EUR in 2018 to 126.3 billion EUR in 2025. Sedans moved from 60.7 to 72.3 billion EUR, and hatchbacks from 13.4 to 17.0 billion EUR.
 
 ---
 
 ## Repository Structure
 - `Data/`: Contains the raw dataset (`bmw_global_sales_2018_2025.csv`) and the processed dataset (`clean_Data.csv`).
-- `Scripts/`: Contains the Python cleaning script (`Code_BMW.ipynb`) and the analytical SQL queries (`Query BMW.sql`).
+- `Scripts/`: Contains the Python cleaning script (`Code_BMW.ipynb`) and the analytical SQL queries (`Query_BMW.sql`).
 - `Dashboard/`: Contains the final interactive Excel dashboard (`Dashboard_BMW.xlsx`).
 
 ---
