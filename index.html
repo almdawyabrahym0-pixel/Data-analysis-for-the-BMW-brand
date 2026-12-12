@@ -119,7 +119,7 @@ footer a{color:var(--muted)}
 <section class="charts" aria-label="Charts">
   <div class="chart ">
     <h3>Revenue and units by year</h3>
-    <p class="cap">Bars are revenue in EUR bn (left axis); the line is vehicles in millions (right axis).</p>
+    <p class="cap">Bars are revenue in EUR bn on the left axis, from zero; the line is vehicles in millions on the right axis, also from zero.</p>
     <div class="plotwrap">
       <div class="plot" id="c_year"></div>
       <div class="empty" id="c_year-empty" hidden>No rows match these filters.</div>
@@ -127,7 +127,7 @@ footer a{color:var(--muted)}
   </div>
   <div class="chart ">
     <h3>Average selling price barely moves</h3>
-    <p class="cap">Revenue divided by units for each year. Flat near EUR 64,000: growth comes from volume, not price.</p>
+    <p class="cap">Revenue divided by units each year, axis from zero. Unfiltered, the line stays between EUR 63,900 and EUR 64,400, under 1%: flat at this scale, so growth is volume, not price.</p>
     <div class="plotwrap">
       <div class="plot" id="c_asp"></div>
       <div class="empty" id="c_asp-empty" hidden>No rows match these filters.</div>
@@ -135,7 +135,7 @@ footer a{color:var(--muted)}
   </div>
   <div class="chart ">
     <h3>Revenue by region</h3>
-    <p class="cap">Total in the current year range. Filter region to highlight one.</p>
+    <p class="cap">Total in the current year range, from zero. Filter region to highlight one.</p>
     <div class="plotwrap">
       <div class="plot" id="c_region"></div>
       <div class="empty" id="c_region-empty" hidden>No rows match these filters.</div>
@@ -143,7 +143,7 @@ footer a{color:var(--muted)}
   </div>
   <div class="chart ">
     <h3>Body type mix over time</h3>
-    <p class="cap">Share of each year's revenue. SUVs hold a steady majority.</p>
+    <p class="cap">Share of each year's revenue on a 0-100% axis. Unfiltered, SUVs hold a steady 57-59% majority, sedans about 34% and hatchbacks about 8%.</p>
     <div class="plotwrap">
       <div class="plot" id="c_body"></div>
       <div class="empty" id="c_body-empty" hidden>No rows match these filters.</div>
@@ -151,7 +151,7 @@ footer a{color:var(--muted)}
   </div>
   <div class="chart span2">
     <h3>Revenue by model</h3>
-    <p class="cap">Total in the current selection. The largest nameplate is highlighted.</p>
+    <p class="cap">Total in the current selection, from zero. The largest nameplate is highlighted.</p>
     <div class="plotwrap">
       <div class="plot" id="c_model"></div>
       <div class="empty" id="c_model-empty" hidden>No rows match these filters.</div>
@@ -171,7 +171,7 @@ footer a{color:var(--muted)}
   25%) points the same way. Read the totals as the dataset's own arithmetic, not as BMW's audited
   accounts.</p>
   <p>Because revenue is units x price by construction, revenue growth here is a volume story and the
-  average selling price is flat at roughly EUR 64,000 every year. Body type comes from the Category
+  average selling price is flat within 1% at roughly EUR 64,000 every year. Body type comes from the Category
   column in clean_Data.csv, where each model maps to exactly one body type. Nothing in this file supports a
   claim about profit, margin or market share; the Estimated_Profit_EUR column in clean_Data.csv is a
   derived formula, not a reported figure, so this page does not use it.</p>
@@ -406,9 +406,11 @@ var charts=[
    layout:function(ctx){
      var narrow=window.innerWidth<560, ys=yearsIn(ctx);
      var tv=(narrow?ys.filter(function(y,i){return i%2===0;}):ys).map(String);
+     var maxRev=0; ys.forEach(function(y){var v=sumBy(ctx.rows.filter(function(r){return r.yr===y;}),function(r){return r.rev;})/1e9; if(v>maxRev)maxRev=v;});
+     maxRev=Math.ceil((maxRev||1)*1.12/25)*25;
      return DASH.L({showlegend:true,margin:{l:6,r:narrow?8:40,t:26,b:30},
      xaxis:{showgrid:false,zeroline:false,ticks:'',type:'category',tickmode:'array',tickvals:tv,tickangle:0,tickfont:{size:narrow?9.5:10.5,color:P.muted}},
-     yaxis:{showgrid:true,gridcolor:P.grid,zeroline:false,ticks:'',tickfont:{size:narrow?9.5:10.5,color:P.muted},title:{text:'EUR bn',font:{size:10,color:P.muted},standoff:10}},
+     yaxis:{showgrid:true,gridcolor:P.grid,zeroline:false,ticks:'',tickfont:{size:narrow?9.5:10.5,color:P.muted},title:{text:'EUR bn',font:{size:10,color:P.muted},standoff:10},rangemode:'tozero',range:[0,maxRev]},
      yaxis2:{overlaying:'y',side:'right',showgrid:false,zeroline:false,ticks:'',tickfont:{size:narrow?9.5:10.5,color:P.muted},title:{text:narrow?'':'Units (m)',font:{size:10,color:P.muted},standoff:10},range:[0,4]}});}},
 
   {id:'c_region',
@@ -450,9 +452,15 @@ var charts=[
        line:{color:P.accent,width:2.4},marker:{size:5.5,color:P.accent},
        hovertemplate:'%{x} · EUR %{y:,.0f}<extra></extra>',showlegend:false}];
    },
-   layout:function(ctx){return DASH.L({margin:{l:6,r:10,t:8,b:30},
+   layout:function(ctx){
+     var ys=yearsIn(ctx), mx=0;
+     ys.forEach(function(y){var s=ctx.rows.filter(function(r){return r.yr===y;});
+       var u=sumBy(s,function(r){return r.un;}), rv=sumBy(s,function(r){return r.rev;});
+       if(u){var a=rv/u; if(a>mx)mx=a;}});
+     mx=Math.max(70000, Math.ceil(mx*1.08/5000)*5000);
+     return DASH.L({margin:{l:6,r:10,t:8,b:30},
      xaxis:{showgrid:false,zeroline:false,ticks:'',tickfont:{size:10.5,color:P.muted},type:'category'},
-     yaxis:{showgrid:true,gridcolor:P.grid,zeroline:false,ticks:'',tickfont:{size:10.5,color:P.muted},tickprefix:'€',range:[55000,72000]}});}},
+     yaxis:{showgrid:true,gridcolor:P.grid,zeroline:false,ticks:'',tickfont:{size:10.5,color:P.muted},tickprefix:'€',range:[0,mx],dtick:mx>80000?20000:10000}});}},
 
   {id:'c_model',
    traces:function(ctx){
