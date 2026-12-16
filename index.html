@@ -12,7 +12,10 @@
   --ink:#e9edf5; --muted:#98a2b6; --accent:#e11d48;
   --radius:14px; --maxw:1180px;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
+
+    --brand:#0066B1; --brand-soft:rgba(0,102,177,0.2); --brand-line:rgba(0,102,177,0.55);
+    --brand-edge:rgba(0,102,177,0.22); --brand-rule:rgba(0,102,177,0.55); --brand-edge-hover:rgba(0,102,177,0.45);
+  }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -79,38 +82,67 @@ footer a{color:var(--muted)}
 }
 @media(max-width:819px){ .plot{height:240px} }
 
+  /* ---- brand on the cards ------------------------------------------------
+     Project mark in every card header and KPI card, brand colour as a hairline.
+     Reusable: set the --brand* custom properties and swap the mark markup. */
+  .chart,.kpi{border-color:var(--brand-edge);border-top:2px solid var(--brand-rule)}
+  .chart:hover,.kpi:hover{border-color:var(--brand-edge-hover)}
+  .mark{width:13px;height:13px;flex:none;fill:var(--brand);opacity:.8}
+  .chart h3{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .krow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .krow>.k,.krow>.kl{flex:1 1 auto;min-width:0}
+  .brandhead{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:flex-start;
+    padding:20px 22px;border-radius:16px;margin:0 0 4px;
+    background:linear-gradient(135deg,var(--brand-soft) 0%,rgba(18,24,40,.94) 62%);
+    border:1px solid var(--brand-line)}
+  .brandmark{flex:none;display:flex;align-items:center;justify-content:center;
+    width:54px;height:54px;border-radius:14px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.38)}
+  .brandmark svg{fill:var(--brand);width:29px;height:29px}
+  .brandmark.typo{color:var(--brand);font-weight:700;font-size:15px;letter-spacing:.05em}
+  .brandcopy{flex:1 1 420px;min-width:0}
+  .brandhead h1{margin:0}
+  .brandhead .sub{margin:6px 0 0}
+  .brandhead .src,.brandhead .srclink{margin-left:auto;align-self:flex-start}
+  @media (max-width:560px){
+    .brandhead{padding:16px} .brandmark{width:46px;height:46px;border-radius:12px}
+    .brandhead .src,.brandhead .srclink{margin-left:0}
+  }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="brandmark" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 .78C18.196.78 23.219 5.803 23.219 12c0 6.196-5.022 11.219-11.219 11.219C5.803 23.219.781 18.196.781 12S5.804.78 12 .78zm-.678.63c-.33.014-.66.042-.992.078l-.107 2.944a9.95 9.95 0 0 1 .71-.094l.07-1.988-.013-.137.043.13.664 1.489h.606l.664-1.488.04-.131-.01.137.07 1.988c.232.022.473.054.71.094l-.109-2.944a14.746 14.746 0 0 0-.992-.078l-.653 1.625-.023.12-.023-.12-.655-1.625zm6.696 1.824l-1.543 2.428c.195.15.452.371.617.522l1.453-.754.092-.069-.069.094-.752 1.453c.163.175.398.458.53.63l2.43-1.544a16.135 16.135 0 0 0-.46-.568L18.777 6.44l-.105.092.078-.115.68-1.356-.48-.48-1.356.68-.115.078.091-.106 1.018-1.539c-.18-.152-.351-.291-.57-.46zM5.5 3.785c-.36.037-.638.283-1.393 1.125a18.97 18.97 0 0 0-.757.914l2.074 1.967c.687-.76.966-1.042 1.508-1.613.383-.405.6-.87.216-1.317-.208-.242-.558-.295-.85-.175l-.028.01.01-.026a.7.7 0 0 0-.243-.734.724.724 0 0 0-.537-.15zm.006.615c.136-.037.277.06.308.2.032.14-.056.272-.154.382-.22.25-1.031 1.098-1.031 1.098l-.402-.383c.417-.51.861-.974 1.062-1.158a.55.55 0 0 1 .217-.139zM12 4.883a7.114 7.114 0 0 0-7.08 6.388v.002a7.122 7.122 0 0 0 8.516 7.697 7.112 7.112 0 0 0 5.68-6.97A7.122 7.122 0 0 0 12 4.885v-.002zm-5.537.242c.047 0 .096.013.14.043.088.059.128.16.106.26-.026.119-.125.231-.205.318l-1.045 1.12-.42-.4s.787-.832 1.045-1.099c.102-.106.168-.17.238-.205a.331.331 0 0 1 .14-.037zM12 5.818A6.175 6.175 0 0 1 18.182 12H12v6.182A6.175 6.175 0 0 1 5.818 12H12V5.818Z"/></symbol></svg>
+
 <div class="wrap">
-<header class="top">
-  <div class="hl">
-    <h1>BMW global sales, 2018-2025</h1>
-    <p class="sub">3,072 monthly records across 4 regions, 8 models and 3 body types.</p>
-  </div>
-  <a class="srclink" href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand" target="_blank" rel="noopener">Source data &#8599;</a>
-</header>
+<!-- brand header card: title, description and the project mark -->
+    <section class="brandhead">
+      <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 .78C18.196.78 23.219 5.803 23.219 12c0 6.196-5.022 11.219-11.219 11.219C5.803 23.219.781 18.196.781 12S5.804.78 12 .78zm-.678.63c-.33.014-.66.042-.992.078l-.107 2.944a9.95 9.95 0 0 1 .71-.094l.07-1.988-.013-.137.043.13.664 1.489h.606l.664-1.488.04-.131-.01.137.07 1.988c.232.022.473.054.71.094l-.109-2.944a14.746 14.746 0 0 0-.992-.078l-.653 1.625-.023.12-.023-.12-.655-1.625zm6.696 1.824l-1.543 2.428c.195.15.452.371.617.522l1.453-.754.092-.069-.069.094-.752 1.453c.163.175.398.458.53.63l2.43-1.544a16.135 16.135 0 0 0-.46-.568L18.777 6.44l-.105.092.078-.115.68-1.356-.48-.48-1.356.68-.115.078.091-.106 1.018-1.539c-.18-.152-.351-.291-.57-.46zM5.5 3.785c-.36.037-.638.283-1.393 1.125a18.97 18.97 0 0 0-.757.914l2.074 1.967c.687-.76.966-1.042 1.508-1.613.383-.405.6-.87.216-1.317-.208-.242-.558-.295-.85-.175l-.028.01.01-.026a.7.7 0 0 0-.243-.734.724.724 0 0 0-.537-.15zm.006.615c.136-.037.277.06.308.2.032.14-.056.272-.154.382-.22.25-1.031 1.098-1.031 1.098l-.402-.383c.417-.51.861-.974 1.062-1.158a.55.55 0 0 1 .217-.139zM12 4.883a7.114 7.114 0 0 0-7.08 6.388v.002a7.122 7.122 0 0 0 8.516 7.697 7.112 7.112 0 0 0 5.68-6.97A7.122 7.122 0 0 0 12 4.885v-.002zm-5.537.242c.047 0 .096.013.14.043.088.059.128.16.106.26-.026.119-.125.231-.205.318l-1.045 1.12-.42-.4s.787-.832 1.045-1.099c.102-.106.168-.17.238-.205a.331.331 0 0 1 .14-.037zM12 5.818A6.175 6.175 0 0 1 18.182 12H12v6.182A6.175 6.175 0 0 1 5.818 12H12V5.818Z"/></svg></span>
+      <div class="brandcopy">
+        <h1>BMW global sales, 2018-2025</h1>
+        <p class="sub">3,072 monthly records across 4 regions, 8 models and 3 body types.</p>
+      </div>
+      <a class="src" href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand" target="_blank" rel="noopener">Source data &#8599;</a>
+    </section>
 
 <div class="panel filters" id="filters" role="group" aria-label="Filters"></div>
 
 <section class="kpis" aria-label="Key figures">
   <div class="kpi" data-kpi="rev">
-    <p class="kl">Revenue</p>
+    <div class="krow"><p class="kl">Revenue</p><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div>
     <div class="kv">—</div>
     <div class="ks">in view, EUR bn</div>
   </div>
   <div class="kpi" data-kpi="un">
-    <p class="kl">Vehicles</p>
+    <div class="krow"><p class="kl">Vehicles</p><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div>
     <div class="kv">—</div>
     <div class="ks">units in view</div>
   </div>
   <div class="kpi" data-kpi="asp">
-    <p class="kl">Avg price</p>
+    <div class="krow"><p class="kl">Avg price</p><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div>
     <div class="kv">—</div>
     <div class="ks">revenue / units</div>
   </div>
   <div class="kpi" data-kpi="suv">
-    <p class="kl">SUV share</p>
+    <div class="krow"><p class="kl">SUV share</p><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div>
     <div class="kv">—</div>
     <div class="ks">of revenue in view</div>
   </div>
@@ -118,7 +150,7 @@ footer a{color:var(--muted)}
 
 <section class="charts" aria-label="Charts">
   <div class="chart ">
-    <h3>Revenue and units by year</h3>
+    <h3>Revenue and units by year<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h3>
     <p class="cap">Bars are revenue in EUR bn on the left axis, from zero; the line is vehicles in millions on the right axis, also from zero.</p>
     <div class="plotwrap">
       <div class="plot" id="c_year"></div>
@@ -126,7 +158,7 @@ footer a{color:var(--muted)}
     </div>
   </div>
   <div class="chart ">
-    <h3>Average selling price barely moves</h3>
+    <h3>Average selling price barely moves<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h3>
     <p class="cap">Revenue divided by units each year, axis from zero. Unfiltered, the line stays between EUR 63,900 and EUR 64,400, under 1%: flat at this scale, so growth is volume, not price.</p>
     <div class="plotwrap">
       <div class="plot" id="c_asp"></div>
@@ -134,7 +166,7 @@ footer a{color:var(--muted)}
     </div>
   </div>
   <div class="chart ">
-    <h3>Revenue by region</h3>
+    <h3>Revenue by region<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h3>
     <p class="cap">Total in the current year range, from zero. Filter region to highlight one.</p>
     <div class="plotwrap">
       <div class="plot" id="c_region"></div>
@@ -142,7 +174,7 @@ footer a{color:var(--muted)}
     </div>
   </div>
   <div class="chart ">
-    <h3>Body type mix over time</h3>
+    <h3>Body type mix over time<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h3>
     <p class="cap">Share of each year's revenue on a 0-100% axis. Unfiltered, SUVs hold a steady 57-59% majority, sedans about 34% and hatchbacks about 8%.</p>
     <div class="plotwrap">
       <div class="plot" id="c_body"></div>
@@ -150,7 +182,7 @@ footer a{color:var(--muted)}
     </div>
   </div>
   <div class="chart span2">
-    <h3>Revenue by model</h3>
+    <h3>Revenue by model<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h3>
     <p class="cap">Total in the current selection, from zero. The largest nameplate is highlighted.</p>
     <div class="plotwrap">
       <div class="plot" id="c_model"></div>
