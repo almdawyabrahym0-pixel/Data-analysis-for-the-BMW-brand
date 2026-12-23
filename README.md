@@ -28,6 +28,10 @@
 
 `Scripts/Code_BMW.ipynb` cleans `Data/bmw_global_sales_2018_2025.csv` in pandas and writes `Data/clean_Data.csv`; `Scripts/Query_BMW.sql` creates the `Global_Car_Sales_Analysis` view in SQL Server for the revenue and segment KPIs; `Dashboard/Dashboard_BMW.xlsx` is the interactive Excel dashboard with slicers for year, model and category; `index.html` renders the web version.
 
+### Data source and limits
+
+`Data/bmw_global_sales_2018_2025.csv` is a modelled sales dataset, not BMW's published accounts: 3,072 rows covering 96 months from January 2018 to December 2025 across four regions and eight models, with no missing values. `Revenue_EUR` equals `Units_Sold` × `Avg_Price_EUR` in every row, and `Estimated_Profit_EUR` is exactly 15% of revenue, so both are derived columns rather than reported figures. The project demonstrates the method end to end - the cleaning, the SQL model, the dashboard and the decision it supports - and should not be read as a statement about BMW's actual results.
+
 <p align="center">
   <a href="https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand"><img src="https://img.shields.io/badge/Repository-121828?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
   <a href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
