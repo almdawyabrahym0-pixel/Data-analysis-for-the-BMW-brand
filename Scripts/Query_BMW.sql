@@ -4,6 +4,13 @@ go
 select *
 from BMW
 
+-- Re-runnable: the view is dropped before it is created, so the script can run on a
+-- database that already has it. Revenue_EUR and Estimated_Profit_EUR are derived
+-- columns (units x average price, and 15% of revenue), not BMW's reported results.
+IF OBJECT_ID('dbo.Global_Car_Sales_Analysis', 'V') IS NOT NULL
+    DROP VIEW dbo.Global_Car_Sales_Analysis;
+GO
+
 CREATE VIEW Global_Car_Sales_Analysis AS
 SELECT 
     -- 1. البيانات الأساسية
