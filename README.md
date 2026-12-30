@@ -13,6 +13,40 @@
   <a href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
 </p>
 
+## Architecture
+
+<p align="center">
+  <img src="docs/ARCHITECTURE.svg" alt="BMW sales architecture: modelled CSV, pandas cleaning notebook, clean data with derived fields, SQL Server view, Excel dashboard and static page" width="100%" />
+</p>
+
+The raw export is cleaned once into `Data/clean_Data.csv`, which adds the date, the body category and the profit estimate; the SQL view, the Excel dashboard and the web page all read that cleaned file, so the same row set produces every number on screen.
+
+## Dashboard
+
+<p align="center">
+  <a href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/"><img src="Dashboard/Screens/web_overview.png" alt="BMW dashboard, live page: revenue and units by year, average selling price, revenue by region" width="100%" /></a>
+</p>
+<p align="center">
+  <img src="Dashboard/Screens/web_detail.png" alt="BMW dashboard, live page: body type mix over time and revenue by model" width="100%" />
+</p>
+<p align="center"><sub>Screenshots captured from the live page on 30 December 2026, 2400 px wide.</sub></p>
+
+## Running it from zero
+
+```bash
+pip install pandas numpy openpyxl jupyter
+jupyter notebook Scripts/Code_BMW.ipynb
+```
+
+The full walkthrough, including the data step and the SQL Server load, is in
+[`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+
+## Documentation
+
+- [`docs/DATA_SOURCE.md`](docs/DATA_SOURCE.md) - where the data comes from, its period, size and licence.
+- [`docs/DATA_QUALITY_CHECKS.md`](docs/DATA_QUALITY_CHECKS.md) - every check run against the files, with its result.
+- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) - setup, data, pipeline, SQL load and dashboard rebuild.
+
 <p align="center">
   <a href="https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/"><img src="Dashboard/Screens/Dashboard_overview.png" alt="BMW global sales dashboard: revenue and units by year" width="100%" /></a>
 </p>
